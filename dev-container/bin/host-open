@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # コンテナ内から開こうとした URL を、ホストのブラウザで開く(BROWSER / xdg-open の代わり)。
-# ホスト側の host-open.socket(~/develop/_shared/host-open/)に Unix ソケットで URL を送る。
+# ホスト側の host-open.socket(~/.config/systemd/user/)に Unix ソケットで URL を送る。
 # 届かないときは URL を表示するので、手でホストのブラウザに貼る
 import socket
 import sys

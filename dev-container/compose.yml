@@ -27,7 +27,7 @@ services:
       - venv:/home/dev-container/.venv # pip install したパッケージを再ビルド後も残す
       - pip-cache:/home/dev-container/.cache/pip # pip のキャッシュ(全 dev コンテナで共有)
       - npm-cache:/home/dev-container/.npm # npm のキャッシュ(全 dev コンテナで共有)
-      # ホストの host-open.socket(~/develop/_shared/host-open/)。ソケットは再作成で inode が
+      # ホストの host-open.socket(~/.config/systemd/user/)。ソケットは再作成で inode が
       # 変わるのでディレクトリごと mount する。up より前に socket を有効化しておくこと
       # (無いと docker が root 所有で作ってしまい、socket unit が起動できなくなる)
       - /run/user/1000/host-open:/run/host-open
