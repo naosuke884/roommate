@@ -23,6 +23,9 @@ services:
     volumes:
       # ソース(このリポジトリ)を、ホストと同じ絶対パスに mount する(Dockerfile 参照)
       - ..:${WORKSPACE}
+      # .git は読み取り専用で重ねる。.git/hooks や .git/config はホストの git が実行・解釈するので、
+      # コンテナの中で動くコード(依存の install スクリプトなど)に書き換えさせない。git の読み取りはできる
+      - ../.git:${WORKSPACE}/.git:ro
       - config:/home/dev-container/.config # wrangler のログイン状態など
       - venv:/home/dev-container/.venv # pip install したパッケージを再ビルド後も残す
       - pip-cache:/home/dev-container/.cache/pip # pip のキャッシュ(全 dev コンテナで共有)
