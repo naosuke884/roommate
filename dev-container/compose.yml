@@ -28,6 +28,9 @@ services:
       - ../.git:${WORKSPACE}/.git:ro
       - config:/home/dev-container/.config # wrangler のログイン状態など
       - venv:/home/dev-container/.venv # pip install したパッケージを再ビルド後も残す
+      # Playwright の Chromium。版は使う側(Playwright MCP など)の Playwright で決まり、
+      # その版で `npx playwright-core@<版> install chromium` して入れる
+      - ms-playwright:/home/dev-container/.cache/ms-playwright
       - pip-cache:/home/dev-container/.cache/pip # pip のキャッシュ(全 dev コンテナで共有)
       - npm-cache:/home/dev-container/.npm # npm のキャッシュ(全 dev コンテナで共有)
     # すべて 127.0.0.1 に限定(LAN には公開しない)。ホスト側とコンテナ側は同じ番号にする
@@ -35,29 +38,14 @@ services:
     ports:
       - '127.0.0.1:4322:4322' # astro dev(--host 0.0.0.0 --port 4322 で起動)
       - '127.0.0.1:8788:8788' # wrangler dev / preview(--ip 0.0.0.0 --port 8788 で起動)
-    environment:
-      # playwright test / connect() がこのエンドポイントの
-      # ヘッドレスブラウザサーバーを自動で使う
-      PW_TEST_CONNECT_WS_ENDPOINT: ws://playwright:3000/
-
-  # ヘッドレスブラウザサーバー。dev からは ws://playwright:3000/ で接続。
-  # ブラウザ側から dev サーバーへは http://roommate-dev-1:4322 のようにコンテナ名で届く。
-  # http://dev:4322 は使わない(.dev は HSTS preload の TLD なので、Chromium が https に書き換えて失敗する)
-  # (dev サーバーは --host 0.0.0.0 で listen させ、astro / vite には --allowed-hosts roommate-dev-1 も付けること。
-  # 付けないと Vite の host 検査で 403 になる)
-  playwright:
-    build:
-      context: .
-      dockerfile: Dockerfile.playwright
-    init: true
-    ipc: host # Chromium の /dev/shm 不足クラッシュ回避(Playwright 公式推奨)
-    command: playwright run-server --port 3000 --host 0.0.0.0
+    shm_size: 1gb # Chromium の /dev/shm 不足クラッシュ回避(既定の 64MB では足りないことがある)
 
 volumes:
   config:
   # 初回作成時にイメージの空の venv がコピーされる。Python のバージョンが変わったら
   # (FROM の Debian リリースを変えたとき)`docker volume rm roommate_venv` で作り直す
   venv:
+  ms-playwright:
   # 全 dev コンテナで共有する外部 volume(初回のみ `docker volume create pip-cache` / `npm-cache`)
   pip-cache:
     external: true
