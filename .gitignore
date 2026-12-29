@@ -11,3 +11,6 @@ worker-configuration.d.ts
 
 # ゲームはタグの roommate-sdk.js をそのまま取り込むので、ビルドしたものも commit する
 !packages/roommate-sdk/dist/
+
+# dev container のマシンごとの値 (dev-container/.env.example 参照)
+dev-container/.env
