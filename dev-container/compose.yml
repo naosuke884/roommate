@@ -27,10 +27,6 @@ services:
       - venv:/home/dev-container/.venv # pip install したパッケージを再ビルド後も残す
       - pip-cache:/home/dev-container/.cache/pip # pip のキャッシュ(全 dev コンテナで共有)
       - npm-cache:/home/dev-container/.npm # npm のキャッシュ(全 dev コンテナで共有)
-      # ホストの host-open.socket(~/.config/systemd/user/)。ソケットは再作成で inode が
-      # 変わるのでディレクトリごと mount する。up より前に socket を有効化しておくこと
-      # (無いと docker が root 所有で作ってしまい、socket unit が起動できなくなる)
-      - /run/user/1000/host-open:/run/host-open
     # すべて 127.0.0.1 に限定(LAN には公開しない)。ホスト側とコンテナ側は同じ番号にする
     # (about-naosuke884 の 4321 / 8787 と被らないよう、既定値から 1 ずらしている)
     ports:
@@ -40,8 +36,6 @@ services:
       # playwright test / connect() がこのエンドポイントの
       # ヘッドレスブラウザサーバーを自動で使う
       PW_TEST_CONNECT_WS_ENDPOINT: ws://playwright:3000/
-      # wrangler login など BROWSER を見るツールが開く URL をホストのブラウザへ転送する
-      BROWSER: host-open
 
   # ヘッドレスブラウザサーバー。dev からは ws://playwright:3000/ で接続。
   # ブラウザ側から dev サーバーへは http://roommate-dev-1:4322 のようにコンテナ名で届く。

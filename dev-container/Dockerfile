@@ -37,12 +37,6 @@ RUN mkdir -p /home/dev-container/.config \
     && chown -R dev-container:dev-container /home/dev-container/.config \
         /home/dev-container/.cache /home/dev-container/.npm
 
-# コンテナ内で開こうとした URL をホストのブラウザで開く(bin/host-open 参照)。
-# BROWSER を見るツール(wrangler login など)は compose の environment で、xdg-open を
-# 直接呼ぶツールはこの symlink で拾う(xdg-utils は入れていないので衝突しない)
-COPY bin/host-open /usr/local/bin/host-open
-RUN ln -s host-open /usr/local/bin/xdg-open
-
 # monorepo(pnpm + Turborepo)用に pnpm を corepack で有効化する。バージョンは
 # package.json の packageManager に従う(初回のダウンロード確認プロンプトは出さない)。
 # Node 25 以降は corepack が同梱されないので npm で入れる
