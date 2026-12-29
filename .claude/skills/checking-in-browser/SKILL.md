@@ -39,8 +39,9 @@ await browser.close();
 
 ## うまくいかないとき
 
-| 症状                                              | 対処                                                                                               |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `Executable doesn't exist at ...ms-playwright...` | その版の Chromium が無い(playwright-core を上げた直後など)。`npx playwright-core install chromium` |
-| `Host system is missing dependencies`             | OS のライブラリが無い。dev container なら `dev-container/Dockerfile` の `install-deps` を確かめる  |
-| `net::ERR_CONNECTION_REFUSED`                     | 開発サーバーが起動していないか、ポートが違う。起動時に出力された URL を使う                        |
+| 症状                                                                                                        | 対処                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Executable doesn't exist at ...ms-playwright...`                                                           | その版の Chromium が無い(playwright-core を上げた直後など)。`npx playwright-core install chromium`                                                      |
+| `Host system is missing dependencies`                                                                       | OS のライブラリが無い。dev container なら `dev-container/Dockerfile` の `install-deps` を確かめる                                                       |
+| `net::ERR_CONNECTION_REFUSED`                                                                               | 開発サーバーが起動していないか、ポートが違う。起動時に出力された URL を使う                                                                             |
+| ローカルのサイトで `api.roommate.hayashi-naoki.com` への fetch が CORS で拒否され、ランキングや人数が出ない | ローカルのサイトも本番の API を呼ぶが、本番の API は `localhost` の origin を許可していない。変更による不具合ではないので、その部分は確認の対象から外す |
