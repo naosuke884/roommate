@@ -35,6 +35,7 @@
 - `pnpm dev` で開発サーバー、`pnpm test` でテスト、`pnpm typecheck` で型チェック
 - push 前に `pnpm format:check`・`pnpm lint`・`pnpm turbo run build typecheck test` を通す(CI と同じ)
 - pnpm のコマンドは repo の root で実行し、個別の package には `--filter` を使う
+- ブラウザで見て確かめるときは `checking-in-browser` スキル(`.claude/skills/checking-in-browser`)を使う
 
 ## コミット
 
