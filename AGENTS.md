@@ -37,6 +37,17 @@
 - pnpm のコマンドは repo の root で実行し、個別の package には `--filter` を使う
 - ブラウザで見て確かめるときは `checking-in-browser` スキル(`.claude/skills/checking-in-browser`)を使う
 
+## dev container
+
+開発環境は `dev-container/` にある。git と gh 以外のコマンドは、コンテナの中で実行する形で書いている(`.git` はコンテナでは読み取り専用)
+
+- dev サーバーは常駐していない。コンテナが公開しているのは、既定の 4321 / 8787 ではなく 4322 / 8788 なので、この番号で起動する(README と `checking-in-browser` の番号は読み替える)
+  - サイト: `pnpm --filter @roommate/site exec astro dev --host 0.0.0.0 --port 4322` → `http://localhost:4322/`
+  - API: `pnpm --filter @roommate/api exec wrangler dev --ip 0.0.0.0 --port 8788` → `http://127.0.0.1:8788/`。サイトから呼ぶときは `PUBLIC_API_ORIGIN=http://127.0.0.1:8788`、`apps/api/.dev.vars` の `ALLOWED_ORIGINS` は `http://localhost:4322`
+- playwright-core を上げた後に「Executable doesn't exist」で落ちたら `npx playwright-core install chromium`
+- `crates/roommate-sdk` の cargo はコンテナに無い。cargo fmt / clippy / test は CI に任せる
+- wrangler にログインし直すときは `npx wrangler login --device`(コンテナからはブラウザを開けず、ふつうの login のコールバックも届かないため)。表示された URL とコードをユーザーに伝え、ブラウザで承認してもらう
+
 ## コミット
 
 - commit message は Conventional Commits の形にする(`<type>(<scope>): <要約>`)。要約は日本語で書く
