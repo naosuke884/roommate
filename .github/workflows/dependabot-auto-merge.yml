@@ -1,7 +1,6 @@
 # Dependabot の minor / patch の更新 PR に auto-merge (`gh pr merge --auto`) を付け、必須のチェックが通ったら自動でマージさせる。
 # major は破壊的変更を個別に確認するため対象外 (.github/dependabot.yml でも major は別の PR に分けている)。
-# マージ方法を rebase にするのは、Dependabot のコミットをそのまま main に載せ、コミットメッセージの検査 (commitlint など) が
-# Dependabot のコミットを見分ける手がかり (本文の `Signed-off-by: dependabot[bot]`) を保つため。squash だと本文が PR の説明に置き換わりうる。
+# マージ方法を rebase にするのは、Dependabot のコミットをそのまま main に載せるため。squash だと本文が PR の説明に置き換わりうる。
 #
 # 動かすにはリポジトリの Settings で
 #   - General > Pull Requests: Allow auto-merge と Allow rebase merging を有効にする

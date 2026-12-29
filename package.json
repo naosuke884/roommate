@@ -4,7 +4,6 @@
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "prepare": "lefthook install",
     "build": "turbo run build",
     "dev": "turbo run dev",
     "typecheck": "turbo run typecheck",
@@ -14,12 +13,9 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
-    "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "turbo": "^2.11.17",
